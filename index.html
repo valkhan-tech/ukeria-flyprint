@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-anima');</script>
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { var h = document.documentElement; h.classList.add('js-anima'); setTimeout(function () { if (!h.classList.contains('anima-pronta')) h.classList.remove('js-anima'); }, 4000); }</script>
   <title>Fly Print | Gráfica 24 horas em São Paulo</title>
   <meta name="description" content="A Fly Print reúne tecnologia, estrutura e experiência para transformar ideias em soluções gráficas de qualidade. Impressão offset e digital, brindes, comunicação visual e editorial, 24 horas por dia.">
   <meta name="theme-color" content="#000000">
@@ -62,7 +62,7 @@
       <div class="container producao__grid">
         <div class="revela">
           <img class="producao__selo gira-selo" src="assets/icons/selo-24h.svg" alt="" width="41" height="42">
-          <h2 class="t-mont upper">Produção <span data-contador="24">24</span> horas.</h2>
+          <h2 class="t-mont upper">Produção <span data-contador="24" aria-hidden="true">24</span><span class="sr-only">24</span> horas.</h2>
           <h3>Acompanhamento em cada etapa.</h3>
           <p>Nossa estrutura está preparada para atender diferentes demandas, com uma operação contínua e processos acompanhados de perto. Mantemos nossos clientes informados sobre cada etapa da produção, proporcionando mais transparência, segurança e tranquilidade durante todo o processo.</p>
         </div>

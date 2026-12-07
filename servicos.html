@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-anima');</script>
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { var h = document.documentElement; h.classList.add('js-anima'); setTimeout(function () { if (!h.classList.contains('anima-pronta')) h.classList.remove('js-anima'); }, 4000); }</script>
   <title>Serviços | Fly Print — Offset, Digital, Brindes, Comunicação Visual e Editorial</title>
   <meta name="description" content="Soluções gráficas 24h por dia: impressão offset e digital, brindes personalizados, materiais promocionais, comunicação visual e impressão editorial.">
   <meta name="theme-color" content="#000000">

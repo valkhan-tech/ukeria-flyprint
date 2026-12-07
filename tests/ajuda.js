@@ -18,7 +18,7 @@ function url(pagina) {
 }
 
 async function abrir(pagina, opcoes = {}) {
-  const { largura = 1440, altura = 900, js = true, reduzir = false, antes } = opcoes;
+  const { largura = 1440, altura = 900, js = true, reduzir = false, antes, semEsperar = false } = opcoes;
   const navegador = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--allow-file-access-from-files'] });
   const p = await navegador.newPage();
   await p.setViewport({ width: largura, height: altura });
@@ -28,7 +28,8 @@ async function abrir(pagina, opcoes = {}) {
   p.on('pageerror', (e) => erros.push(String(e)));
   p.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
   if (antes) await antes(p);
-  await p.goto(url(pagina), { waitUntil: 'load' });
+  if (semEsperar) p.goto(url(pagina), { waitUntil: 'load' }).catch(() => {});
+  else await p.goto(url(pagina), { waitUntil: 'load' });
   return { pagina: p, erros, fechar: () => navegador.close() };
 }
 

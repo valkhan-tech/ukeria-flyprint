@@ -13,8 +13,12 @@
 
 /* ---------- Entrada do hero ---------- */
 /* Estados iniciais: o JS anima até o estado final e marca .entrou. */
-.js-anima [data-voo],
-.js-anima [data-entrada] { opacity: 0; }
+.js-anima [data-voo] { opacity: 0; }
+/* O texto do hero começa quase transparente, não em 0: com opacity 0 o Chrome
+   não o conta como pintado, e a nota de velocidade (LCP) esperaria a entrada. */
+.js-anima [data-entrada] { opacity: .01; }
+/* Título do hero escondido até o JS dividi-lo em linhas (evita piscar com o script lento). */
+.js-anima h1[data-linhas]:not(:has(.linha)) { opacity: 0; }
 .linha { display: block; overflow: hidden; }
 .js-anima .linha__texto { display: block; transform: translateY(105%); }
 .js-anima [data-voo].entrou,

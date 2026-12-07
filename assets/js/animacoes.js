@@ -114,7 +114,7 @@
     }
     entradas.forEach(function (el) {
       animacoes.push(el.animate(
-        [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
+        [{ opacity: 0.01, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
         { duration: ENTRADA_MS, delay: inicioLinhas + ENTRADA_APOS_LINHA, easing: SUAVE, fill: 'both' }
       ));
     });
@@ -201,10 +201,14 @@
 
   if (typeof document !== 'undefined') {
     var iniciar = function () {
-      var anima = document.documentElement.classList.contains('js-anima');
-      if (anima) entradaHero(document);
-      observarRevelacao(document);
-      if (anima) observarContadores(document);
+      var html = document.documentElement;
+      var anima = html.classList.contains('js-anima');
+      html.classList.add('anima-pronta'); // desarma o fallback do <head>
+      // Se qualquer etapa falhar, a página volta ao estado sem animação: tudo visível.
+      var desligar = function () { html.classList.remove('js-anima'); };
+      try { if (anima) entradaHero(document).catch(desligar); } catch (e) { desligar(); }
+      try { observarRevelacao(document); } catch (e) { desligar(); }
+      try { if (anima) observarContadores(document); } catch (e) { desligar(); }
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
     else iniciar();

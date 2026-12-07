@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-anima');</script>
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { var h = document.documentElement; h.classList.add('js-anima'); setTimeout(function () { if (!h.classList.contains('anima-pronta')) h.classList.remove('js-anima'); }, 4000); }</script>
   <title>Contato | Fly Print — Gráfica 24 horas em São Paulo</title>
   <meta name="description" content="Solicite seu orçamento na Fly Print. Gráfica 24 horas no Ipiranga, São Paulo: telefone (11) 2219-0381, WhatsApp (11) 99003-6006.">
   <meta name="theme-color" content="#000000">
