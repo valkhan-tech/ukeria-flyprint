@@ -58,6 +58,82 @@
   }
   api.dividirTextoEmLinhas = dividirTextoEmLinhas;
 
+  /* ---------- Entrada do hero ---------- */
+  var SUAVE = 'cubic-bezier(.2,.7,.2,1)';
+  var VOO_MS = 1900, LINHAS_APOS_VOO = 1100, LINHA_MS = 700, ENTRE_LINHAS = 80;
+  var ENTRADA_APOS_LINHA = 400, ENTRADA_MS = 600;
+
+  // Divide cada [data-linhas] em .linha > .linha__texto, preservando o HTML de cada linha.
+  function dividirLinhas(raiz) {
+    raiz.querySelectorAll('[data-linhas]').forEach(function (el) {
+      if (el.querySelector('.linha')) return;
+      el.innerHTML = dividirTextoEmLinhas(el.innerHTML).map(function (linha) {
+        return '<span class="linha"><span class="linha__texto">' + linha + '</span></span>';
+      }).join('');
+    });
+  }
+  api.dividirLinhas = dividirLinhas;
+
+  function terminar(els, animacoes) {
+    els.forEach(function (el) { el.classList.add('entrou'); });
+    animacoes.forEach(function (a) { a.cancel(); });
+  }
+
+  // Sequência de entrada: voo do avião, título linha a linha, texto e botão.
+  function entradaHero(raiz) {
+    dividirLinhas(raiz);
+    var aviao = raiz.querySelector('[data-voo]');
+    var titulo = raiz.querySelector('h1[data-linhas]');
+    var entradas = Array.prototype.slice.call(raiz.querySelectorAll('[data-entrada]'));
+    var marcados = [aviao, titulo].filter(Boolean).concat(entradas);
+    var html = raiz.documentElement;
+
+    if (!marcados.length || typeof Element.prototype.animate !== 'function') {
+      terminar(marcados, []);
+      html.classList.add('voo-concluido');
+      return Promise.resolve();
+    }
+
+    var animacoes = [];
+    var inicioLinhas = 0;
+    if (aviao) {
+      var r = aviao.getBoundingClientRect();
+      var inicio = pontoInicial(r, { largura: window.innerWidth, altura: window.innerHeight });
+      animacoes.push(aviao.animate(arcoKeyframes(inicio), {
+        duration: VOO_MS, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'backwards'
+      }));
+      inicioLinhas = LINHAS_APOS_VOO;
+    }
+    if (titulo) {
+      titulo.querySelectorAll('.linha__texto').forEach(function (linha, i) {
+        animacoes.push(linha.animate(
+          [{ transform: 'translateY(105%)' }, { transform: 'none' }],
+          { duration: LINHA_MS, delay: inicioLinhas + i * ENTRE_LINHAS, easing: SUAVE, fill: 'both' }
+        ));
+      });
+    }
+    entradas.forEach(function (el) {
+      animacoes.push(el.animate(
+        [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
+        { duration: ENTRADA_MS, delay: inicioLinhas + ENTRADA_APOS_LINHA, easing: SUAVE, fill: 'both' }
+      ));
+    });
+
+    // Cada elemento passa ao estado final do CSS assim que sua animação acaba,
+    // e a animação é descartada: um resize posterior não deixa nada preso.
+    var fins = animacoes.map(function (a) {
+      return a.finished.then(function () {
+        var el = a.effect.target;
+        if (!el.classList.contains('linha__texto')) terminar([el], [a]);
+      });
+    });
+    return Promise.all(fins).then(function () {
+      terminar(marcados, animacoes);
+      html.classList.add('voo-concluido');
+    });
+  }
+  api.entradaHero = entradaHero;
+
   /* ---------- Revelar ao rolar ---------- */
   function observarRevelacao(doc) {
     var revela = doc.querySelectorAll('.revela');
@@ -78,7 +154,10 @@
   else window.FlyAnima = api;
 
   if (typeof document !== 'undefined') {
-    var iniciar = function () { observarRevelacao(document); };
+    var iniciar = function () {
+      if (document.documentElement.classList.contains('js-anima')) entradaHero(document);
+      observarRevelacao(document);
+    };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
     else iniciar();
   }

@@ -10,3 +10,20 @@
   transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
 }
 .js-anima .revela.visivel { opacity: 1; transform: none; }
+
+/* ---------- Entrada do hero ---------- */
+/* Estados iniciais: o JS anima até o estado final e marca .entrou. */
+.js-anima [data-voo],
+.js-anima [data-entrada] { opacity: 0; }
+.linha { display: block; overflow: hidden; }
+.js-anima .linha__texto { display: block; transform: translateY(105%); }
+.js-anima [data-voo].entrou,
+.js-anima [data-entrada].entrou { opacity: 1; }
+.js-anima .entrou .linha__texto { transform: none; }
+
+/* Zoom lento de afastamento da foto do hero (só a escala; a opacidade fica a do layout). */
+.js-anima .hero__bg--zoom { animation: hero-zoom 2.5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
