@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato | Fly Print — Gráfica 24 horas em São Paulo</title>
+  <meta name="description" content="Solicite seu orçamento na Fly Print. Gráfica 24 horas no Ipiranga, São Paulo: telefone (11) 2219-0381, WhatsApp (11) 99003-6006.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fly Print">
+  <meta property="og:title" content="Contato | Fly Print — Gráfica 24 horas em São Paulo">
+  <meta property="og:description" content="Solicite seu orçamento na Fly Print. Gráfica 24 horas no Ipiranga, São Paulo: telefone (11) 2219-0381, WhatsApp (11) 99003-6006.">
+  <meta property="og:image" content="assets/img/contato-cta.webp">
+  <link rel="icon" type="image/webp" href="assets/img/simbolo-fly.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=Inter+Tight:wght@400;500;700&family=Montserrat:wght@700&display=swap">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="pagina-contato">
+  <a class="sr-only" href="#conteudo">Pular para o conteúdo</a>
+  <header class="header">
+    <div class="header__inner">
+      <a class="header__logo" href="index.html" aria-label="Fly Print — página inicial">
+        <img src="assets/img/logo-flyprint.webp" alt="Fly Print" width="171" height="32">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span></span></button>
+      <nav class="nav" id="menu-principal" aria-label="Menu principal">
+        <a href="index.html">Home</a>
+        <a href="quem-somos.html">Quem Somos</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="qualidade.html">Qualidade</a>
+        <a href="contato.html" aria-current="page">Contato</a>
+        <a class="nav__cta-mobile" href="contato.html#orcamento">Solicitar Orçamento</a>
+      </nav>
+      <a class="header__cta" href="contato.html#orcamento">Solicitar Orçamento</a>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="ct-topo">
+      <div class="ct-caixa">
+        <div class="container">
+          <div class="ct-intro">
+            <h1>Uma gráfica 24 horas,<br>pronta para acompanhar o seu ritmo.</h1>
+            <p>Prazos fazem parte da rotina de quem precisa de soluções gráficas. Por isso, a Fly mantém sua operação 24 horas por dia, oferecendo disponibilidade e estrutura para atender diferentes demandas de produção.</p>
+          </div>
+
+          <div class="ct-grid">
+            <div id="orcamento">
+              <h2 class="ct-titulo">Solicite seu orçamento</h2>
+              <p class="ct-sub">Preencha os campos e conte um pouco sobre o seu projeto.</p>
+              <form class="form" id="form-orcamento" novalidate>
+                <div class="campo">
+                  <label for="f-nome">Nome:</label>
+                  <input id="f-nome" name="nome" type="text" autocomplete="name" required>
+                  <span class="erro" aria-live="polite"></span>
+                </div>
+                <div class="campo">
+                  <label for="f-empresa">Nome da Empresa:</label>
+                  <input id="f-empresa" name="empresa" type="text" autocomplete="organization" placeholder="(se possuir)">
+                </div>
+                <div class="campo">
+                  <label for="f-email">E-mail:</label>
+                  <input id="f-email" name="email" type="email" autocomplete="email" required>
+                  <span class="erro" aria-live="polite"></span>
+                </div>
+                <div class="campo">
+                  <label for="f-telefone">Telefone/Whatsapp:</label>
+                  <input id="f-telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required>
+                  <span class="erro" aria-live="polite"></span>
+                </div>
+                <div class="campo campo--inteiro">
+                  <label for="f-servico">Serviço de interesse:</label>
+                  <select id="f-servico" name="servico" required>
+                    <option value="" selected disabled hidden></option>
+                    <option>Impressão Offset</option>
+                    <option>Impressão Digital</option>
+                    <option>Brindes</option>
+                    <option>Materiais Promocionais</option>
+                    <option>Comunicação Visual</option>
+                    <option>Editorial</option>
+                    <option>Outro</option>
+                  </select>
+                  <span class="erro" aria-live="polite"></span>
+                </div>
+                <div class="campo campo--inteiro">
+                  <label for="f-mensagem">Mensagem:</label>
+                  <textarea id="f-mensagem" name="mensagem" rows="4" required></textarea>
+                  <span class="erro" aria-live="polite"></span>
+                </div>
+                <div class="form__rodape">
+                  <button class="btn" type="submit">Enviar</button>
+                  <span class="form__aviso">O envio abre o WhatsApp com os dados preenchidos.</span>
+                </div>
+              </form>
+            </div>
+
+            <div class="ct-info">
+              <div class="ct-bloco">
+                <h2 class="ct-titulo">Fale Conosco</h2>
+                <p class="ct-sub">Nossa equipe está pronta para atender você e esclarecer suas dúvidas.</p>
+                <a class="ct-linha" href="tel:+551122190381"><img src="assets/icons/telefone.svg" alt="">(11) 2219-0381</a>
+                <a class="ct-linha" href="mailto:falecom@flyprint.com.br"><img src="assets/icons/email.svg" alt="">falecom@flyprint.com.br</a>
+              </div>
+              <div class="ct-bloco">
+                <h2 class="ct-titulo">Venha nos visitar</h2>
+                <p class="ct-sub">Estamos de portas abertas! Confira nosso endereço e venha conhecer nossa estrutura.</p>
+                <a class="ct-linha" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Campante+723+Ipiranga+S%C3%A3o+Paulo+SP+04224-010" target="_blank" rel="noopener"><img src="assets/icons/local-laranja.svg" alt="">Rua Campante, 723/721 – Ipiranga, São Paulo – SP 04224-010</a>
+              </div>
+              <div class="ct-bloco">
+                <h2 class="ct-titulo">Prefere uma conversa?</h2>
+                <p class="ct-sub">Fale com nossa equipe pelo WhatsApp e tire suas dúvidas.</p>
+                <a class="ct-linha" href="https://wa.me/5511990036006" target="_blank" rel="noopener"><img src="assets/icons/whatsapp.svg" alt="">(11) 99003-6006</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Campante+723+Ipiranga+S%C3%A3o+Paulo+SP+04224-010" target="_blank" rel="noopener">
+        <img src="assets/img/mapa.webp" alt="Mapa com a localização da Fly Print na Rua Campante, Ipiranga, São Paulo" width="1280" height="1280" loading="lazy">
+        <span>Abrir no Google Maps</span>
+      </a>
+    </section>
+
+    <section class="faq" aria-labelledby="titulo-faq">
+      <div class="container ql-grid">
+        <div class="revela">
+          <p class="rotulo">FAQ</p>
+          <h2 id="titulo-faq">Dúvidas<br>Frequentes</h2>
+          <p>Tem alguma dúvida antes de solicitar seu orçamento? Reunimos algumas respostas para ajudar você a conhecer melhor nossos serviços e nosso atendimento.</p>
+        </div>
+        <div class="acordeao revela" data-unico>
+          <div class="acordeao__item">
+            <button class="acordeao__botao" type="button" aria-expanded="false" aria-controls="faq-1">A Fly funciona 24 horas por dia? <span class="icone-mais" aria-hidden="true"></span></button>
+            <div class="acordeao__painel" id="faq-1"><div><div class="acordeao__caixa"><p>Sim! A Fly conta com operação 24 horas, oferecendo estrutura e disponibilidade para atender às diferentes demandas de produção gráfica.</p></div></div></div>
+          </div>
+          <div class="acordeao__item">
+            <button class="acordeao__botao" type="button" aria-expanded="false" aria-controls="faq-2">Quais serviços gráficos a Fly oferece? <span class="icone-mais" aria-hidden="true"></span></button>
+            <div class="acordeao__painel" id="faq-2"><div><div class="acordeao__caixa"><p>A Fly trabalha com diferentes soluções gráficas, incluindo impressão Offset, impressão Digital, Brindes e Materiais Promocionais, Comunicação Visual e Editorial.</p></div></div></div>
+          </div>
+          <div class="acordeao__item">
+            <button class="acordeao__botao" type="button" aria-expanded="false" aria-controls="faq-3">Como posso solicitar um orçamento? <span class="icone-mais" aria-hidden="true"></span></button>
+            <div class="acordeao__painel" id="faq-3"><div><div class="acordeao__caixa"><p>Você pode solicitar seu orçamento pelo formulário desta página, por telefone, e-mail ou WhatsApp. Basta compartilhar as informações do seu projeto para que nossa equipe possa avaliar sua necessidade.</p></div></div></div>
+          </div>
+          <div class="acordeao__item">
+            <button class="acordeao__botao" type="button" aria-expanded="false" aria-controls="faq-4">Qual é o prazo de produção dos materiais gráficos? <span class="icone-mais" aria-hidden="true"></span></button>
+            <div class="acordeao__painel" id="faq-4"><div><div class="acordeao__caixa"><p>O prazo varia conforme o tipo de material, quantidade, acabamentos e complexidade do projeto. Nossa equipe informa a previsão de produção durante o atendimento e a elaboração do orçamento.</p></div></div></div>
+          </div>
+          <div class="acordeao__item">
+            <button class="acordeao__botao" type="button" aria-expanded="false" aria-controls="faq-5">A Fly atende projetos personalizados? <span class="icone-mais" aria-hidden="true"></span></button>
+            <div class="acordeao__painel" id="faq-5"><div><div class="acordeao__caixa"><p>Sim! Cada projeto possui necessidades específicas. Nossa equipe avalia as características de cada demanda para encontrar a solução gráfica mais adequada.</p></div></div></div>
+          </div>
+          <div class="acordeao__item">
+            <button class="acordeao__botao" type="button" aria-expanded="false" aria-controls="faq-6">A Fly atende empresas de diferentes segmentos? <span class="icone-mais" aria-hidden="true"></span></button>
+            <div class="acordeao__painel" id="faq-6"><div><div class="acordeao__caixa"><p>Sim! A Fly oferece soluções gráficas para diferentes segmentos de mercado, desenvolvendo materiais de acordo com as necessidades de cada negócio.</p></div></div></div>
+          </div>
+          <div class="acordeao__item">
+            <button class="acordeao__botao" type="button" aria-expanded="false" aria-controls="faq-7">Quais informações preciso enviar para solicitar um orçamento? <span class="icone-mais" aria-hidden="true"></span></button>
+            <div class="acordeao__painel" id="faq-7"><div><div class="acordeao__caixa"><p>Para facilitar a elaboração do orçamento, informe o tipo de material, quantidade, formato, especificações de impressão e acabamentos desejados. Se tiver uma referência ou arquivo do projeto, também poderá encaminhá-lo.</p></div></div></div>
+          </div>
+          <div class="acordeao__item">
+            <button class="acordeao__botao" type="button" aria-expanded="false" aria-controls="faq-8">Posso visitar a estrutura da Fly? <span class="icone-mais" aria-hidden="true"></span></button>
+            <div class="acordeao__painel" id="faq-8"><div><div class="acordeao__caixa"><p>Sim! Você pode entrar em contato com nossa equipe para consultar as condições e combinar uma visita à nossa estrutura.</p></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ct-cta-wrap">
+      <div class="caixa hero cta-caixa ct-cta">
+        <img class="hero__bg" src="assets/img/contato-cta.webp" alt="" width="2000" height="2999" loading="lazy">
+        <div class="hero__conteudo container revela">
+          <p class="cta-texto">Mais do que imprimir, trabalhamos para que cada projeto seja produzido com <strong>qualidade</strong>, <strong>segurança</strong> e <strong>excelência</strong>.</p>
+          <a class="btn btn--lg" href="#orcamento">Solicitar Orçamento</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer__wrap">
+      <div class="footer__inner">
+        <div class="footer__marca">
+          <img src="assets/img/simbolo-fly.webp" alt="" width="136" height="141" loading="lazy">
+          <p class="footer__empresa">Fly Print Gráfica Editora Ltda<br>26.125.572/0001-90</p>
+          <p class="footer__copy">© <span data-ano>2026</span>. Todos os direitos reservados.</p>
+        </div>
+        <nav class="footer__links" aria-label="Rodapé">
+          <ul>
+            <li><a href="index.html">Página Inicial</a></li>
+            <li><a href="quem-somos.html">Quem Somos</a></li>
+            <li><a href="servicos.html">Serviços</a></li>
+            <li><a href="qualidade.html">Qualidade</a></li>
+          </ul>
+        </nav>
+        <div class="footer__contato">
+          <h2 class="footer__titulo">Fale Conosco</h2>
+          <ul>
+            <li><img src="assets/icons/telefone.svg" alt=""><a href="tel:+551122190381">(11) 2219-0381</a></li>
+            <li><img src="assets/icons/whatsapp.svg" alt=""><a href="https://wa.me/5511990036006" target="_blank" rel="noopener">(11) 99003-6006</a></li>
+            <li><img src="assets/icons/email.svg" alt=""><a href="mailto:falecom@flyprint.com.br">falecom@flyprint.com.br</a></li>
+            <li class="endereco"><img src="assets/icons/local.svg" alt=""><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Campante+723+Ipiranga+S%C3%A3o+Paulo+SP+04224-010" target="_blank" rel="noopener"><span>Rua Campante, Ipiranga, 723/721<br>São Paulo, SP – 04224-010</span></a></li>
+          </ul>
+        </div>
+        <div class="footer__slogan">
+          <p>Materializando visões com segurança e excelência</p>
+          <h2 class="footer__titulo">Siga a Fly</h2>
+          <div class="redes">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram da Fly Print"><img src="assets/icons/instagram.svg" alt=""></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook da Fly Print"><img src="assets/icons/facebook.svg" alt=""></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

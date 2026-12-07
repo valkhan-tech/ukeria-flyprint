@@ -1,0 +1,38 @@
+/*
+ * Fontes do leiaute (Figma): Neue Montreal (texto), Mont (títulos) e Antonio (condensada).
+ *
+ * Neue Montreal (Pangram Pangram) e Mont (Fontfabric) são fontes comerciais e não vêm
+ * no arquivo .fig. Enquanto os arquivos licenciados não forem adicionados, o site usa
+ * as alternativas do Google Fonts carregadas no <head>: Inter Tight e Montserrat.
+ *
+ * Para usar as fontes oficiais: copie os .woff2 para assets/fonts/ com os nomes abaixo
+ * e descomente as linhas "url(...)".
+ */
+@font-face {
+  font-family: "Neue Montreal";
+  font-weight: 400;
+  font-display: swap;
+  src: local("Neue Montreal"), local("NeueMontreal-Regular")
+    /* , url("../fonts/NeueMontreal-Regular.woff2") format("woff2") */;
+}
+@font-face {
+  font-family: "Neue Montreal";
+  font-weight: 500;
+  font-display: swap;
+  src: local("Neue Montreal Medium"), local("NeueMontreal-Medium")
+    /* , url("../fonts/NeueMontreal-Medium.woff2") format("woff2") */;
+}
+@font-face {
+  font-family: "Neue Montreal";
+  font-weight: 700;
+  font-display: swap;
+  src: local("Neue Montreal Bold"), local("NeueMontreal-Bold")
+    /* , url("../fonts/NeueMontreal-Bold.woff2") format("woff2") */;
+}
+@font-face {
+  font-family: "Mont";
+  font-weight: 700;
+  font-display: swap;
+  src: local("Mont Bold"), local("Mont-Bold")
+    /* , url("../fonts/Mont-Bold.woff2") format("woff2") */;
+}

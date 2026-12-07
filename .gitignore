@@ -1,0 +1,5 @@
+# Arquivo-fonte do Figma (144 MB, acima do limite do GitHub)
+*.fig
+
+# Dependências locais
+node_modules/
