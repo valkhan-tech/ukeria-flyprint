@@ -313,9 +313,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .placeholder img { width: 90px; height: 90px; }
 
-/* Animação de entrada */
-.revela { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-.revela.visivel { opacity: 1; transform: none; }
 
 /* ==========================================================================
    HOME
@@ -898,7 +895,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .revela { opacity: 1; transform: none; }
 }
 
 /* utilitários */

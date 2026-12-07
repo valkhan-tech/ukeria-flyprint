@@ -1,0 +1,12 @@
+/* Animações do site Fly Print.
+   Os estados iniciais escondidos só valem com html.js-anima, que o script
+   inline do <head> aplica quando o sistema não pede movimento reduzido.
+   Sem JS ou com "reduzir movimento", tudo aparece pronto. */
+
+/* ---------- Revelar ao rolar ---------- */
+.js-anima .revela {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.js-anima .revela.visivel { opacity: 1; transform: none; }

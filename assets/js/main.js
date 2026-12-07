@@ -138,19 +138,6 @@
     });
   });
 
-  /* ---------- Revelar ao rolar ---------- */
-  var revela = document.querySelectorAll('.revela');
-  if ('IntersectionObserver' in window) {
-    var obs = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('visivel'); obs.unobserve(en.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    revela.forEach(function (el) { obs.observe(el); });
-  } else {
-    revela.forEach(function (el) { el.classList.add('visivel'); });
-  }
-
   /* ---------- Compartilhar post ---------- */
   document.querySelectorAll('[data-compartilhar]').forEach(function (a) {
     var url = encodeURIComponent(location.href);

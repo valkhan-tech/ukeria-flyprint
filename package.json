@@ -1,0 +1,10 @@
+{
+  "name": "flyprint-site",
+  "private": true,
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
