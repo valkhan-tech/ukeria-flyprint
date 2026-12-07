@@ -86,3 +86,35 @@
   transition-duration: .7s, .7s, .5s;
   transition-delay: calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), 0s;
 }
+
+/* ---------- Hovers ---------- */
+/* Brilho atravessando os botões. */
+.btn { position: relative; overflow: hidden; }
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.25) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.btn:hover::after {
+  transform: translateX(120%);
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+/* Sublinhado do menu crescendo a partir do centro (só no menu de desktop). */
+@media (min-width: 961px) {
+  .nav a { position: relative; }
+  .nav a::after {
+    content: "";
+    position: absolute;
+    left: 8px; right: 8px; bottom: 0;
+    height: 2px;
+    background: var(--azul);
+    transform: scaleX(0);
+    transform-origin: 50%;
+    transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav a:hover::after { transform: scaleX(1); }
+}

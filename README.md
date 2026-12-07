@@ -20,12 +20,49 @@ Site estático (HTML, CSS e JS puros, sem build) implementado a partir do leiaut
 assets/
   css/fonts.css   @font-face das fontes oficiais (veja "Fontes")
   css/style.css   estilos do site (desktop fiel ao Figma 1920px + responsivo)
+  css/animacoes.css  animações: estados iniciais, giro dos asteriscos, hovers
   js/main.js      menu mobile, acordeões, abas/carrossel de serviços, logos, formulário
+  js/animacoes.js entrada do hero (voo do avião), revelação ao rolar, contador
+tests/            testes automatizados das animações (Chrome real)
   img/            imagens otimizadas em WebP (exportadas do .fig)
   icons/          ícones e grafismos em SVG (vetores extraídos do .fig)
 ```
 
 Para ver localmente, abra `index.html` no navegador ou rode um servidor estático, por exemplo `npx serve .`.
+
+## Animações
+
+As animações usam só CSS e JavaScript, sem bibliotecas. O design está em `docs/superpowers/specs/2026-12-07-animacoes-design.md`.
+
+- **Entrada do hero:** o avião de papel voa em arco até a posição do logo em todo carregamento da página. Depois, o título sobe linha a linha e o texto aparece.
+- **Asteriscos:** os de fundo dão uma volta a cada 30 s; os selos laranja, a cada 10 s.
+- **Ao rolar:** títulos sobem linha a linha, textos fazem fade com subida, fotos aparecem em "cortina" e os cards entram em sequência.
+
+Os efeitos são ligados pela marcação no HTML:
+
+| Marcação | Efeito |
+| --- | --- |
+| `data-voo` | o avião que voa na entrada (um por página) |
+| `data-linhas` | título dividido em linhas nos `<br>`; no `h1` faz parte da entrada, nos demais aparece ao rolar |
+| `data-entrada` | texto do hero que aparece depois do título |
+| `class="revela"` | fade com subida de 24 px ao rolar |
+| `class="revela-foto"` | foto revelada em cortina ao rolar |
+| `data-sequencia` | os filhos diretos entram um a um, com 80 ms entre eles |
+| `data-contador="24"` | número que conta de 0 até o valor ao aparecer |
+| `gira-fundo`, `gira-selo`, `gira-reverso` | giro de 30 s, giro de 10 s e sentido contrário |
+
+Sem JavaScript, ou com "reduzir movimento" ativado no sistema, nada se move e todo o conteúdo aparece pronto.
+
+### Testes
+
+Os testes abrem as páginas no Google Chrome instalado na máquina:
+
+```bash
+npm install
+npm test
+```
+
+Se o Chrome estiver em outro caminho, defina a variável `CHROME_PATH`.
 
 ## Formulário de orçamento
 

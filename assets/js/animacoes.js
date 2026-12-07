@@ -167,13 +167,44 @@
   }
   api.observarRevelacao = observarRevelacao;
 
+  /* ---------- Contador ---------- */
+  // Conta de 0 até `ate` com desaceleração no final (1 - (1 - t)^3).
+  function contar(el, ate, duracaoMs) {
+    duracaoMs = duracaoMs || 1200;
+    var inicio = null;
+    function passo(agora) {
+      if (inicio === null) inicio = agora;
+      var t = Math.min(1, (agora - inicio) / duracaoMs);
+      el.textContent = String(Math.round(ate * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+  api.contar = contar;
+
+  // O número final já está no HTML; só é zerado quando a página vai animar.
+  function observarContadores(doc) {
+    var els = doc.querySelectorAll('[data-contador]');
+    if (!els.length || !('IntersectionObserver' in window)) return;
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        obs.unobserve(en.target);
+        contar(en.target, Number(en.target.getAttribute('data-contador')));
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { el.textContent = '0'; obs.observe(el); });
+  }
+
   if (typeof module === 'object' && module.exports) module.exports = api;
   else window.FlyAnima = api;
 
   if (typeof document !== 'undefined') {
     var iniciar = function () {
-      if (document.documentElement.classList.contains('js-anima')) entradaHero(document);
+      var anima = document.documentElement.classList.contains('js-anima');
+      if (anima) entradaHero(document);
       observarRevelacao(document);
+      if (anima) observarContadores(document);
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
     else iniciar();
