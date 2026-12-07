@@ -3,3 +3,6 @@
 
 # Dependências locais
 node_modules/
+
+# Protótipos do brainstorming
+.superpowers/
