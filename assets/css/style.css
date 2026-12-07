@@ -283,8 +283,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   overflow: hidden;
   text-align: center;
 }
-.faixa-cta--azul { background: var(--azul) url("../icons/fundo-asterisco-qualidade.svg") center top / 1920px auto no-repeat; }
-.faixa-cta--laranja { background: var(--laranja) url("../icons/fundo-asterisco-quem-somos.svg") center top / 1920px auto no-repeat; }
+.faixa-cta--azul { background: var(--azul); }
+.faixa-cta--laranja { background: var(--laranja); }
 .faixa-cta .container { position: relative; }
 
 /* Caixa CTA preta (1440px) */
@@ -380,7 +380,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .clientes {
   position: relative;
   overflow: hidden;
-  background: var(--azul) url("../icons/fundo-asterisco-home.svg") center top / 1920px auto no-repeat;
+  background: var(--azul);
   padding: 85px 0 46px;
   min-height: 500px;
 }

@@ -27,3 +27,29 @@
   from { transform: scale(1.08); }
   to { transform: scale(1); }
 }
+
+/* ---------- Asteriscos e selos girando ---------- */
+/* Asteriscos grandes de fundo, posicionados como no Figma (seção de 1920 px).
+   O giro é em torno do centro da imagem. */
+.asterisco-fundo {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  opacity: .07;
+  filter: brightness(0);
+  pointer-events: none;
+  user-select: none;
+}
+.clientes > .asterisco-fundo { width: 666px; left: calc(50% - 783px); top: -317px; }
+.faixa-cta--azul > .asterisco-fundo { width: 666px; left: calc(50% - 783px); top: 91px; }
+.faixa-cta--laranja > .asterisco-fundo { width: 606px; left: calc(50% + 276px); top: 57px; }
+.clientes > .container { position: relative; }
+
+@keyframes gira { to { transform: rotate(360deg); } }
+.gira-fundo { animation: gira 30s linear infinite; }
+.gira-selo { animation: gira 10s linear infinite; }
+.gira-reverso { animation-direction: reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gira-fundo, .gira-selo { animation: none; }
+}
