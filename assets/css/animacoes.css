@@ -53,3 +53,36 @@
 @media (prefers-reduced-motion: reduce) {
   .gira-fundo, .gira-selo { animation: none; }
 }
+
+/* ---------- Revelação ao rolar: fotos, títulos e sequências ---------- */
+/* Fotos: "cortina" de baixo para cima, como papel saindo da impressora.
+   A margem de -24px mantém visível a sombra das fotos. */
+.js-anima .revela-foto {
+  clip-path: inset(100% -24px -24px -24px);
+  transition: clip-path .8s cubic-bezier(.2,.7,.2,1);
+}
+.js-anima .revela-foto.visivel { clip-path: inset(-24px); }
+
+/* Títulos de seção: cada linha sobe, com 80 ms entre linhas. */
+.js-anima [data-linhas]:not(h1) .linha__texto {
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+  transition-delay: calc(var(--l, 0) * 80ms);
+}
+.js-anima [data-linhas].visivel .linha__texto { transform: none; }
+
+/* Grades de cards: os filhos entram em sequência, com 80 ms entre cada um. */
+.js-anima [data-sequencia] > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition-property: opacity, transform;
+  transition-duration: .7s;
+  transition-timing-function: cubic-bezier(.2,.7,.2,1);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.js-anima [data-sequencia] > .visivel { opacity: 1; transform: none; }
+/* Os cards da MVV mantêm a transição de altura do hover, sem atraso. */
+.js-anima .mvv[data-sequencia] > .mvv__card {
+  transition-property: opacity, transform, height;
+  transition-duration: .7s, .7s, .5s;
+  transition-delay: calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), 0s;
+}

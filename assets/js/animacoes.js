@@ -67,8 +67,8 @@
   function dividirLinhas(raiz) {
     raiz.querySelectorAll('[data-linhas]').forEach(function (el) {
       if (el.querySelector('.linha')) return;
-      el.innerHTML = dividirTextoEmLinhas(el.innerHTML).map(function (linha) {
-        return '<span class="linha"><span class="linha__texto">' + linha + '</span></span>';
+      el.innerHTML = dividirTextoEmLinhas(el.innerHTML).map(function (linha, i) {
+        return '<span class="linha"><span class="linha__texto" style="--l:' + i + '">' + linha + '</span></span>';
       }).join('');
     });
   }
@@ -135,18 +135,35 @@
   api.entradaHero = entradaHero;
 
   /* ---------- Revelar ao rolar ---------- */
+  // Observa .revela, .revela-foto, títulos [data-linhas] fora do hero e os filhos
+  // de [data-sequencia]; marca .visivel quando cruzam a viewport. O que já está
+  // na tela ao carregar (inclusive por âncora) é revelado no primeiro aviso do
+  // observer; o que está em aba oculta (hidden) é revelado quando a aba aparece.
   function observarRevelacao(doc) {
-    var revela = doc.querySelectorAll('.revela');
+    dividirLinhas(doc);
+    var alvos = Array.prototype.slice.call(doc.querySelectorAll('.revela, .revela-foto, [data-linhas]:not(h1)'));
+    doc.querySelectorAll('[data-sequencia]').forEach(function (grade) {
+      Array.prototype.forEach.call(grade.children, function (filho, i) {
+        filho.style.setProperty('--i', i);
+        alvos.push(filho);
+      });
+    });
     if (!('IntersectionObserver' in window)) {
-      revela.forEach(function (el) { el.classList.add('visivel'); });
-      return;
+      alvos.forEach(function (el) { el.classList.add('visivel'); });
+      return null;
     }
     var obs = new IntersectionObserver(function (entradas) {
+      var lote = 0; // a sequência recomeça a cada lote, para não atrasar cards vistos depois
       entradas.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('visivel'); obs.unobserve(en.target); }
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        if (el.parentElement && el.parentElement.hasAttribute('data-sequencia')) el.style.setProperty('--i', lote++);
+        el.classList.add('visivel');
+        obs.unobserve(el);
       });
     }, { rootMargin: '0px 0px -8% 0px' });
-    revela.forEach(function (el) { obs.observe(el); });
+    alvos.forEach(function (el) { obs.observe(el); });
+    return obs;
   }
   api.observarRevelacao = observarRevelacao;
 
