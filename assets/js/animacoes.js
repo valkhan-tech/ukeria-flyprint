@@ -135,13 +135,13 @@
   api.entradaHero = entradaHero;
 
   /* ---------- Revelar ao rolar ---------- */
-  // Observa .revela, .revela-foto, títulos [data-linhas] fora do hero e os filhos
+  // Observa .revela, títulos [data-linhas] fora do hero e os filhos
   // de [data-sequencia]; marca .visivel quando cruzam a viewport. O que já está
   // na tela ao carregar (inclusive por âncora) é revelado no primeiro aviso do
   // observer; o que está em aba oculta (hidden) é revelado quando a aba aparece.
   function observarRevelacao(doc) {
     dividirLinhas(doc);
-    var alvos = Array.prototype.slice.call(doc.querySelectorAll('.revela, .revela-foto, [data-linhas]:not(h1)'));
+    var alvos = Array.prototype.slice.call(doc.querySelectorAll('.revela, [data-linhas]:not(h1)'));
     doc.querySelectorAll('[data-sequencia]').forEach(function (grade) {
       Array.prototype.forEach.call(grade.children, function (filho, i) {
         filho.style.setProperty('--i', i);

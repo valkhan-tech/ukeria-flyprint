@@ -24,17 +24,6 @@ test('elemento abaixo da dobra começa escondido e aparece ao rolar', async () =
   } finally { await fechar(); }
 });
 
-test('foto revela em cortina', async () => {
-  const { pagina, fechar } = await abrir('quem-somos.html');
-  try {
-    const sel = '.historia--4 .historia__foto';
-    assert.equal((await estado(pagina, sel)).clip, 'inset(100% -24px -24px)');
-    await pagina.$eval(sel, (el) => el.scrollIntoView({ block: 'center' }));
-    await pagina.waitForFunction((s) => getComputedStyle(document.querySelector(s)).clipPath === 'inset(-24px)', { timeout: 2500 }, sel).catch(() => {});
-    assert.equal((await estado(pagina, sel)).clip, 'inset(-24px)');
-  } finally { await fechar(); }
-});
-
 test('cards entram em sequência de 80 ms', async () => {
   const { pagina, fechar } = await abrir('index.html');
   try {

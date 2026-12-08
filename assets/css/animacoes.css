@@ -59,13 +59,24 @@
 }
 
 /* ---------- Revelação ao rolar: fotos, títulos e sequências ---------- */
-/* Fotos: "cortina" de baixo para cima, como papel saindo da impressora.
-   A margem de -24px mantém visível a sombra das fotos. */
-.js-anima .revela-foto {
-  clip-path: inset(100% -24px -24px -24px);
-  transition: clip-path .8s cubic-bezier(.2,.7,.2,1);
+/* Fotos: nunca escondidas nem recortadas. Elas só sobem até o lugar
+   acompanhando a rolagem (animação ligada ao scroll, sem JS). Navegadores
+   sem suporte mostram a foto parada no lugar. */
+@supports (animation-timeline: view()) {
+  .js-anima .revela-foto {
+    animation: foto-sobe linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
 }
-.js-anima .revela-foto.visivel { clip-path: inset(-24px); }
+@keyframes foto-sobe {
+  from { transform: translateY(56px); }
+  to { transform: none; }
+}
+
+/* Blocos e cards que contêm imagem não somem: só se deslocam. */
+.js-anima .revela:has(img),
+.js-anima [data-sequencia] > :has(img) { opacity: 1; }
 
 /* Títulos de seção: cada linha sobe, com 80 ms entre linhas. */
 .js-anima [data-linhas]:not(h1) .linha__texto {
