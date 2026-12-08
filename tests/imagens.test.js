@@ -45,7 +45,9 @@ test('index.html: a foto da produção sobe até o lugar acompanhando a rolagem,
       const cs = getComputedStyle(f);
       return { y: new DOMMatrixReadOnly(cs.transform).m42, opacidade: cs.opacity, recorte: cs.clipPath };
     });
-    // Ainda abaixo da dobra: deslocada para baixo, mas visível.
+    // Ainda abaixo da dobra: deslocada para baixo, mas visível. A linha do tempo
+    // da rolagem só fica ativa no primeiro quadro, por isso a espera.
+    await p.waitForFunction(() => new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.producao__foto')).transform).m42 > 20, { timeout: 5000 }).catch(() => {});
     const antes = await ler();
     assert.ok(antes.y > 20, `deslocamento antes de rolar: ${antes.y}`);
     assert.equal(antes.opacidade, '1');

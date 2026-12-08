@@ -23,10 +23,16 @@ assets/
   css/animacoes.css  animações: estados iniciais, giro dos asteriscos, hovers
   js/main.js      menu mobile, acordeões, abas/carrossel de serviços, logos, formulário
   js/animacoes.js entrada do hero (voo do avião), revelação ao rolar, contador
-tests/            testes automatizados das animações (Chrome real)
-  img/            imagens otimizadas em WebP (exportadas do .fig)
+  img/            imagens em WebP; nome-480/800/1200/1600.webp são as larguras do srcset
+  img/og/         imagens de compartilhamento 1200x630 (WhatsApp, LinkedIn, Facebook)
   icons/          ícones e grafismos em SVG (vetores extraídos do .fig)
+  fonts/          fontes livres servidas pelo próprio site (WOFF2, subconjunto latino)
+tests/            testes automatizados (Chrome real): animações, imagens e SEO
+tools/variantes.py  gera as larguras do srcset (Python + Pillow)
+robots.txt, sitemap.xml, llms.txt, favicon.ico, apple-touch-icon.png   arquivos da raiz do domínio
 ```
+
+Ao publicar, envie só os arquivos do site (as páginas `.html`, `assets/` e os arquivos da raiz acima). `tests/`, `tools/`, `docs/`, `node_modules/` e os arquivos do Figma ficam fora.
 
 Para ver localmente, abra `index.html` no navegador ou rode um servidor estático, por exemplo `npx serve .`.
 
@@ -70,9 +76,19 @@ O formulário valida os campos e abre o WhatsApp `(11) 99003-6006` com a mensage
 
 ## Fontes
 
-O leiaute usa **Neue Montreal** (texto), **Mont Bold** (títulos) e **Antonio** (títulos condensados). Neue Montreal e Mont são fontes comerciais e não vêm no arquivo do Figma. Até os arquivos licenciados serem adicionados, o site usa as alternativas do Google Fonts **Inter Tight** e **Montserrat**; Antonio já é a fonte oficial.
+O leiaute usa **Neue Montreal** (texto), **Mont Bold** (títulos) e **Antonio** (títulos condensados). Neue Montreal e Mont são fontes comerciais e não vêm no arquivo do Figma. Até os arquivos licenciados serem adicionados, o site usa as alternativas livres **Inter Tight** e **Montserrat**; Antonio já é a fonte oficial. As três são servidas pelo próprio site, de `assets/fonts/`, sem depender do Google Fonts.
 
 Para ativar as fontes oficiais, copie os `.woff2` para `assets/fonts/` e descomente as linhas `url(...)` em `assets/css/fonts.css`.
+
+## SEO, buscadores de IA e desempenho
+
+- **Domínio:** `canonical`, `og:url`, `og:image`, o JSON-LD, `sitemap.xml`, `robots.txt` e `llms.txt` usam `https://www.flyprint.com.br`. Se o domínio publicado for outro (por exemplo sem `www`), troque esse endereço em todos esses arquivos.
+- **Dados estruturados (schema.org):** a Home descreve a empresa (`LocalBusiness`: endereço, telefones, e-mail, CNPJ, funcionamento 24h, fundação em 2017). As páginas internas têm trilha (`BreadcrumbList`), Serviços lista os 6 serviços e Contato marca as 8 perguntas do FAQ (`FAQPage`), o que ajuda respostas diretas no Google e em assistentes de IA.
+- **`llms.txt`:** resumo factual da empresa e das páginas para assistentes de IA (ChatGPT, Perplexity, Gemini). Atualize junto com os textos do site.
+- **Blog:** as páginas do blog ficam com `noindex` e fora do sitemap até a publicação. Ao publicar, troque para `index, follow`, adicione `canonical` e inclua as URLs no `sitemap.xml`.
+- **Imagens:** toda `<img>` tem `width`/`height` (sem saltos de layout), `alt`, e as fotos têm `srcset`/`sizes` medidos no layout real. Depois de trocar ou adicionar uma foto, rode `python tools/variantes.py` e copie o padrão de `srcset` de uma foto vizinha.
+- **Hospedagem:** configure cache longo (por exemplo um ano) para `assets/` e HTTPS com redirecionamento único para o domínio canônico.
+- Os testes `tests/seo.test.js` conferem tudo isso a cada `npm test`.
 
 ## Pendências de conteúdo
 

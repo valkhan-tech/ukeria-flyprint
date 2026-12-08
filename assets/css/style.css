@@ -189,6 +189,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .footer__contato { padding-top: 21px; }
 .footer__contato li { display: flex; align-items: center; gap: 8px; min-height: 37px; font-size: 15px; }
+.footer__contato address { font-style: normal; }
 .footer__contato img { width: 32px; height: 32px; flex: 0 0 32px; object-fit: contain; }
 .footer__contato a:hover { color: var(--azul); }
 .footer__contato li.endereco { align-items: flex-start; }
