@@ -201,6 +201,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 .redes { display: flex; gap: 7px; }
 .redes a { display: block; width: 34px; height: 34px; transition: transform .2s; }
 .redes a:hover { transform: scale(1.1); }
+.footer__credito {
+  width: min(var(--largo), 100% - 2 * var(--respiro)); margin-inline: auto;
+  padding: 16px 0 20px; border-top: 1px solid rgba(255,255,255,.15);
+  font-size: 12px; text-align: center;
+}
+.footer__credito a { text-decoration: underline; text-underline-offset: 2px; transition: color .2s; }
+.footer__credito a:hover { color: var(--azul); }
 
 /* ==========================================================================
    Componentes compartilhados
