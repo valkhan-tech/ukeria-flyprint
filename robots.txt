@@ -1,8 +1,6 @@
-# Fly Print — www.flyprint.com.br
 # Todo o site é aberto a buscadores e a assistentes de IA.
 # As páginas do blog (ainda não publicadas) usam <meta name="robots" content="noindex">,
 # e não Disallow, para que os buscadores consigam ler essa instrução.
+# A linha "Sitemap:" é adicionada por tools/dominio.py ao publicar no domínio oficial.
 User-agent: *
 Allow: /
-
-Sitemap: https://www.flyprint.com.br/sitemap.xml

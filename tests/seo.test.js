@@ -5,26 +5,27 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { PAGINAS, RAIZ } = require('./ajuda');
 
-const BASE = 'https://www.flyprint.com.br';
+// O site não tem domínio fixo enquanto roda em endereço provisório (GitHub Pages):
+// os endereços são relativos e tools/dominio.py preenche o domínio na publicação.
 const INDEXAVEIS = ['index.html', 'quem-somos.html', 'servicos.html', 'qualidade.html', 'contato.html'];
 const ler = (f) => fs.readFileSync(path.join(RAIZ, f), 'utf8');
-const urlDe = (pg) => BASE + (pg === 'index.html' ? '/' : '/' + pg);
+const idDe = (pg) => (pg === 'index.html' ? '' : pg);
 const meta = (html, re) => (html.match(re) || [])[1];
 const decodifica = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"');
 
 for (const pg of INDEXAVEIS) {
-  test(`${pg}: título, descrição, canonical e Open Graph completos`, () => {
+  test(`${pg}: título, descrição e Open Graph completos, sem domínio fixo`, () => {
     const h = ler(pg);
     const titulo = meta(h, /<title>([^<]*)<\/title>/);
     assert.ok(titulo.length >= 20 && titulo.length <= 65, `título com ${titulo.length} caracteres: ${titulo}`);
     const desc = decodifica(meta(h, /<meta name="description" content="([^"]*)"/));
     assert.ok(desc.length >= 70 && desc.length <= 160, `descrição com ${desc.length} caracteres`);
-    assert.equal(meta(h, /<link rel="canonical" href="([^"]*)"/), urlDe(pg));
-    assert.equal(meta(h, /<meta property="og:url" content="([^"]*)"/), urlDe(pg));
+    assert.doesNotMatch(h, /https?:\/\/(www\.)?flyprint\.com\.br/, 'domínio fixo no HTML');
+    assert.doesNotMatch(h, /rel="canonical"|property="og:url"/, 'canonical e og:url só com tools/dominio.py');
     assert.match(h, /<meta name="robots" content="index, follow/);
     const og = meta(h, /<meta property="og:image" content="([^"]*)"/);
-    assert.ok(og.startsWith(BASE + '/'), `og:image absoluta: ${og}`);
-    assert.ok(fs.existsSync(path.join(RAIZ, og.slice(BASE.length + 1))), `arquivo do og:image existe: ${og}`);
+    assert.match(og, /^assets\/img\/og\//, `og:image relativa: ${og}`);
+    assert.ok(fs.existsSync(path.join(RAIZ, og)), `arquivo do og:image existe: ${og}`);
     assert.match(h, /<meta name="twitter:card" content="summary_large_image">/);
   });
 
@@ -33,9 +34,9 @@ for (const pg of INDEXAVEIS) {
     assert.equal(blocos.length, 1);
     const dados = JSON.parse(blocos[0][1]);
     const tipos = dados['@graph'].map((n) => n['@type']);
-    const pagina = dados['@graph'].find((n) => n['@id'] === urlDe(pg) + '#pagina');
+    const pagina = dados['@graph'].find((n) => n['@id'] === idDe(pg) + '#pagina');
     assert.ok(pagina, 'nó da página');
-    assert.equal(pagina.about['@id'], BASE + '/#empresa');
+    assert.equal(pagina.about['@id'], './#empresa');
     if (pg === 'index.html') {
       const empresa = dados['@graph'].find((n) => n['@type'] === 'LocalBusiness');
       assert.equal(empresa.telephone, '+55-11-2219-0381');
@@ -55,11 +56,12 @@ for (const pg of INDEXAVEIS) {
   });
 }
 
-test('sitemap lista exatamente as páginas indexáveis; robots aponta para ele', () => {
-  const locs = [...ler('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs.sort(), INDEXAVEIS.map(urlDe).sort());
-  assert.match(ler('robots.txt'), new RegExp(`Sitemap: ${BASE}/sitemap.xml`));
-  assert.ok(fs.existsSync(path.join(RAIZ, 'llms.txt')));
+test('robots.txt, llms.txt e sem sitemap enquanto não há domínio oficial', () => {
+  assert.doesNotMatch(ler('robots.txt'), /^Sitemap:/m);
+  assert.ok(!fs.existsSync(path.join(RAIZ, 'sitemap.xml')), 'sitemap.xml só com tools/dominio.py');
+  const llms = ler('llms.txt');
+  assert.doesNotMatch(llms, /https?:\/\/(www\.)?flyprint\.com\.br/);
+  assert.match(llms, /\[Quem Somos\]\(quem-somos\.html\)/);
 });
 
 for (const pg of PAGINAS.filter((p) => !INDEXAVEIS.includes(p))) {

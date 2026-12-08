@@ -29,7 +29,8 @@ assets/
   fonts/          fontes livres servidas pelo próprio site (WOFF2, subconjunto latino)
 tests/            testes automatizados (Chrome real): animações, imagens e SEO
 tools/variantes.py  gera as larguras do srcset (Python + Pillow)
-robots.txt, sitemap.xml, llms.txt, favicon.ico, apple-touch-icon.png   arquivos da raiz do domínio
+tools/dominio.py    aplica o domínio oficial na publicação (veja "SEO")
+robots.txt, llms.txt, favicon.ico, apple-touch-icon.png   arquivos da raiz do site
 ```
 
 Ao publicar, envie só os arquivos do site (as páginas `.html`, `assets/` e os arquivos da raiz acima). `tests/`, `tools/`, `docs/`, `node_modules/` e os arquivos do Figma ficam fora.
@@ -82,13 +83,13 @@ Para ativar as fontes oficiais, copie os `.woff2` para `assets/fonts/` e descome
 
 ## SEO, buscadores de IA e desempenho
 
-- **Domínio:** `canonical`, `og:url`, `og:image`, o JSON-LD, `sitemap.xml`, `robots.txt` e `llms.txt` usam `https://www.flyprint.com.br`. Se o domínio publicado for outro (por exemplo sem `www`), troque esse endereço em todos esses arquivos.
+- **Domínio:** o site não tem domínio fixo, porque por enquanto roda no GitHub Pages. O JSON-LD usa endereços relativos, e o `og:image` usa caminho relativo. As páginas ainda não têm `canonical`, `og:url` nem `sitemap.xml`, que exigem endereço absoluto. Ao publicar no domínio oficial, rode uma vez `python tools/dominio.py https://www.flyprint.com.br` (com o endereço real) e faça o commit. O script preenche `canonical`, `og:url`, `og:image` e o JSON-LD com endereços absolutos, gera o `sitemap.xml`, adiciona a linha `Sitemap:` ao `robots.txt` e ajusta os links do `llms.txt`. Pode rodar de novo, inclusive com outro domínio.
 - **Dados estruturados (schema.org):** a Home descreve a empresa (`LocalBusiness`: endereço, telefones, e-mail, CNPJ, funcionamento 24h, fundação em 2017). As páginas internas têm trilha (`BreadcrumbList`), Serviços lista os 6 serviços e Contato marca as 8 perguntas do FAQ (`FAQPage`), o que ajuda respostas diretas no Google e em assistentes de IA.
 - **`llms.txt`:** resumo factual da empresa e das páginas para assistentes de IA (ChatGPT, Perplexity, Gemini). Atualize junto com os textos do site.
-- **Blog:** as páginas do blog ficam com `noindex` e fora do sitemap até a publicação. Ao publicar, troque para `index, follow`, adicione `canonical` e inclua as URLs no `sitemap.xml`.
+- **Blog:** as páginas do blog ficam com `noindex` e fora do sitemap até a publicação. Ao publicar, troque para `index, follow` e rode `tools/dominio.py` de novo: o canonical e o sitemap passam a incluí-las.
 - **Imagens:** toda `<img>` tem `width`/`height` (sem saltos de layout), `alt`, e as fotos têm `srcset`/`sizes` medidos no layout real. Depois de trocar ou adicionar uma foto, rode `python tools/variantes.py` e copie o padrão de `srcset` de uma foto vizinha.
 - **Hospedagem:** configure cache longo (por exemplo um ano) para `assets/` e HTTPS com redirecionamento único para o domínio canônico.
-- Os testes `tests/seo.test.js` conferem tudo isso a cada `npm test`.
+- Os testes `tests/seo.test.js` e `tests/dominio.test.js` conferem tudo isso a cada `npm test`.
 
 ## Pendências de conteúdo
 

@@ -15,8 +15,8 @@
 
 ## Páginas
 
-- [Página inicial](https://www.flyprint.com.br/): apresentação, produção 24 horas e segmentos atendidos (editorial, promocional, comunicação visual).
-- [Quem Somos](https://www.flyprint.com.br/quem-somos.html): história da empresa desde 2017, missão, visão e valores.
-- [Serviços](https://www.flyprint.com.br/servicos.html): impressão offset (grandes tiragens), impressão digital (pequenas e médias tiragens), brindes personalizados, materiais promocionais, comunicação visual e impressão editorial (livros, revistas, catálogos).
-- [Qualidade](https://www.flyprint.com.br/qualidade.html): processos certificados, controle de qualidade e sustentabilidade.
-- [Contato e perguntas frequentes](https://www.flyprint.com.br/contato.html): formulário de orçamento, canais de atendimento, mapa e FAQ.
+- [Página inicial](./): apresentação, produção 24 horas e segmentos atendidos (editorial, promocional, comunicação visual).
+- [Quem Somos](quem-somos.html): história da empresa desde 2017, missão, visão e valores.
+- [Serviços](servicos.html): impressão offset (grandes tiragens), impressão digital (pequenas e médias tiragens), brindes personalizados, materiais promocionais, comunicação visual e impressão editorial (livros, revistas, catálogos).
+- [Qualidade](qualidade.html): processos certificados, controle de qualidade e sustentabilidade.
+- [Contato e perguntas frequentes](contato.html): formulário de orçamento, canais de atendimento, mapa e FAQ.
