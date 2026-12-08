@@ -23,7 +23,9 @@ async function abrir(pagina, opcoes = {}) {
   const p = await navegador.newPage();
   await p.setViewport({ width: largura, height: altura });
   await p.setJavaScriptEnabled(js);
-  if (reduzir) await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  // Fixa a preferência nos dois sentidos: sem isso o Chrome herda a do sistema
+  // (no Windows, "Efeitos de animação" desligado vira prefers-reduced-motion: reduce).
+  await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: reduzir ? 'reduce' : 'no-preference' }]);
   const erros = [];
   p.on('pageerror', (e) => erros.push(String(e)));
   p.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
