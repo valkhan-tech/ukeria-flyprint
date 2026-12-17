@@ -1,6 +1,6 @@
 # Fly Print
 
-> Fly Print (Fly Print Gráfica Editora Ltda, CNPJ 26.125.572/0001-90) é uma gráfica em São Paulo, no bairro do Ipiranga, com operação 24 horas por dia, 7 dias por semana. Fundada em 2017 por Alexandre Adílio, oferece impressão offset e digital, brindes personalizados, materiais promocionais, comunicação visual e impressão editorial para empresas de diferentes segmentos.
+> Fly Print (Fly Print Grafica Editora EIRELLI, CNPJ 26.125.572/0001-90) é uma gráfica em São Paulo, no bairro do Ipiranga, com operação 24 horas por dia, 7 dias por semana. Fundada em 2017 por Alexandre Adílio, oferece impressão offset e digital, brindes personalizados, materiais promocionais, comunicação visual e impressão editorial para empresas de diferentes segmentos.
 
 ## Fatos principais
 
@@ -11,12 +11,19 @@
 - E-mail: falecom@flyprint.com.br
 - Orçamento: pelo formulário da página de contato, telefone, e-mail ou WhatsApp. Informe tipo de material, quantidade, formato, especificações de impressão e acabamentos.
 - Prazo de produção: varia conforme material, quantidade, acabamentos e complexidade; a equipe informa a previsão no orçamento.
-- Clientes atendidos incluem Unilever, Hospital Albert Sabin, Hospital São Camilo, Hospital Alemão Oswaldo Cruz, La Pastina, Medtronic, Novo Nordisk, LEO Pharma e LG.
+- Clientes atendidos incluem Unilever, Hospital Albert Sabin, Hospital São Camilo, Hospital Alemão Oswaldo Cruz, La Pastina, Medtronic, Novo Nordisk, LEO Pharma, LG, Saint-Gobain, Makita, Lorenzetti, GRU Airport, Accor Hotels, SESI, Senac, CCR, Ecovias, Webmotors, ViaQuatro, Zeiss e Arezzo&Co.
+- Redes sociais: Instagram @flyprint_grafica (https://www.instagram.com/flyprint_grafica/) e Facebook (https://www.facebook.com/flyprintimpressos/).
 
 ## Páginas
 
 - [Página inicial](./): apresentação, produção 24 horas e segmentos atendidos (editorial, promocional, comunicação visual).
 - [Quem Somos](quem-somos.html): história da empresa desde 2017, missão, visão e valores.
-- [Serviços](servicos.html): impressão offset (grandes tiragens), impressão digital (pequenas e médias tiragens), brindes personalizados, materiais promocionais, comunicação visual e impressão editorial (livros, revistas, catálogos).
+- [Serviços](servicos.html): seis linhas de serviço.
+  - Impressão offset (grandes tiragens): flyers e folhetos, brochuras, revistas e publicações, cartazes, catálogos, folders, materiais de divulgação e embalagens alimentícias.
+  - Impressão digital (pequenas e médias tiragens): cartões de visita, papel timbrado, envelopes personalizados, apostilas, flyers e folders, cardápios, convites e pastas corporativas.
+  - Brindes personalizados: press kits, kits corporativos, sacolas, blocos de anotações, cadernos, caixas e rótulos personalizados.
+  - Materiais promocionais: bandeirolas, displays de chão e de balcão, testeiras, réguas de gôndola, cubos promocionais, wobblers e móbiles promocionais.
+  - Comunicação visual: adesivos, banners, placas de sinalização, fachadas, painéis, móbiles, envelopamento de ambientes, crachás e credenciais, lonas impressas e totens.
+  - Impressão editorial: livros, informativos, catálogos, anuários, manuais, revistas, cadernos, apostilas e jornais.
 - [Qualidade](qualidade.html): processos certificados, controle de qualidade e sustentabilidade.
 - [Contato e perguntas frequentes](contato.html): formulário de orçamento, canais de atendimento, mapa e FAQ.

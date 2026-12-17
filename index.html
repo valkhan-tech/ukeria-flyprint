@@ -34,7 +34,7 @@
    "@type": "LocalBusiness",
    "@id": "./#empresa",
    "name": "Fly Print",
-   "legalName": "Fly Print Gráfica Editora Ltda",
+   "legalName": "Fly Print Grafica Editora EIRELLI",
    "taxID": "26.125.572/0001-90",
    "url": "./",
    "logo": "assets/img/logo-flyprint.webp",
@@ -48,6 +48,10 @@
    },
    "telephone": "+55-11-2219-0381",
    "email": "falecom@flyprint.com.br",
+   "sameAs": [
+    "https://www.instagram.com/flyprint_grafica/",
+    "https://www.facebook.com/flyprintimpressos/"
+   ],
    "address": {
     "@type": "PostalAddress",
     "streetAddress": "Rua Campante, 723/721",
@@ -131,7 +135,7 @@
   <header class="header">
     <div class="header__inner">
       <a class="header__logo" href="index.html" aria-label="Fly Print — página inicial">
-        <img src="assets/img/logo-flyprint.webp" alt="Fly Print" width="171" height="32">
+        <img src="assets/img/logo-flyprint.svg" alt="Fly Print" width="171" height="32">
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span></span></button>
       <nav class="nav" id="menu-principal" aria-label="Menu principal">
@@ -149,10 +153,11 @@
     <!-- 1. Banner principal -->
     <section class="hero home-hero">
       <img class="hero__bg hero__bg--zoom" src="assets/img/home-hero.webp" alt="" width="2400" height="1601" fetchpriority="high" srcset="assets/img/home-hero-480.webp 480w, assets/img/home-hero-800.webp 800w, assets/img/home-hero-1200.webp 1200w, assets/img/home-hero-1600.webp 1600w, assets/img/home-hero.webp 2400w" sizes="(max-width: 960px) 253vw, (max-width: 1440px) 158vw, 158vw">
+      <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/video/home-hero-1080.mp4" type="video/mp4" media="(min-width: 1281px)"><source src="assets/video/home-hero-720.mp4" type="video/mp4"></video>
       <div class="hero__conteudo container">
         <div class="home-hero__grid">
           <div class="home-hero__titulo">
-            <img class="simbolo-mini" data-voo src="assets/img/simbolo-fly.webp" alt="" width="88" height="91" srcset="assets/img/simbolo-fly-480.webp 480w, assets/img/simbolo-fly.webp 832w" sizes="(max-width: 960px) 35vw, (max-width: 1440px) 13vw, 136px">
+            <img class="simbolo-mini" data-voo src="assets/img/simbolo-fly.svg" alt="" width="88" height="91">
             <h1 data-linhas>Materializamos<br>visões com<br>segurança e<br>excelência.</h1>
           </div>
           <div class="home-hero__lateral" data-entrada>
@@ -161,6 +166,7 @@
           </div>
         </div>
       </div>
+      <button class="video-pausa" type="button" aria-pressed="false" aria-label="Pausar vídeo" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ic-pausa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="ic-tocar" d="M5 3l8 5-8 5z"/></svg></button>
     </section>
 
     <!-- 2. Produção 24 horas -->
@@ -213,19 +219,45 @@
       </div>
       <div class="marquee">
         <ul class="marquee__trilha">
-          <li><img class="alto" src="assets/img/clientes/unilever.webp" alt="Unilever" loading="lazy" width="400" height="442" decoding="async"></li>
-          <li><img src="assets/img/clientes/albert-sabin.webp" alt="Hospital Albert Sabin" loading="lazy" width="400" height="114" decoding="async"></li>
-          <li><img src="assets/img/clientes/sao-camilo.webp" alt="Hospital São Camilo" loading="lazy" width="400" height="122" decoding="async"></li>
-          <li><img src="assets/img/clientes/oswaldo-cruz.webp" alt="Hospital Alemão Oswaldo Cruz" loading="lazy" width="400" height="229" decoding="async"></li>
-          <li><img src="assets/img/clientes/la-pastina.webp" alt="La Pastina" loading="lazy" width="400" height="128" decoding="async"></li>
-          <li><img src="assets/img/clientes/prata.webp" alt="Prata" loading="lazy" width="400" height="182" decoding="async"></li>
-          <li><img class="alto" src="assets/img/clientes/patties.webp" alt="Patties Famous Hamburgers" loading="lazy" width="400" height="401" decoding="async"></li>
-          <li><img src="assets/img/clientes/medtronic.webp" alt="Medtronic" loading="lazy" width="400" height="67" decoding="async"></li>
-          <li><img src="assets/img/clientes/k-pharma.webp" alt="K Pharma" loading="lazy" width="400" height="280" decoding="async"></li>
-          <li><img class="alto" src="assets/img/clientes/leo.webp" alt="LEO Pharma" loading="lazy" width="400" height="305" decoding="async"></li>
-          <li><img src="assets/img/clientes/avita.webp" alt="Avita" loading="lazy" width="400" height="103" decoding="async"></li>
-          <li><img src="assets/img/clientes/novo-nordisk.webp" alt="Novo Nordisk" loading="lazy" width="400" height="288" decoding="async"></li>
-          <li><img src="assets/img/clientes/lg.webp" alt="LG" loading="lazy" width="400" height="184" decoding="async"></li>
+          <li><img src="assets/img/clientes/unilever.webp" alt="Unilever" loading="lazy" width="69" height="76" decoding="async"></li>
+          <li><img src="assets/img/clientes/la-pastina.webp" alt="La Pastina" loading="lazy" width="128" height="41" decoding="async"></li>
+          <li><img src="assets/img/clientes/prata.webp" alt="Prata" loading="lazy" width="107" height="49" decoding="async"></li>
+          <li><img src="assets/img/clientes/patties.webp" alt="Patties Famous Hamburgers" loading="lazy" width="72" height="72" decoding="async"></li>
+          <li><img src="assets/img/clientes/medtronic.webp" alt="Medtronic" loading="lazy" width="177" height="29" decoding="async"></li>
+          <li><img src="assets/img/clientes/k-pharma.webp" alt="K Pharma" loading="lazy" width="86" height="60" decoding="async"></li>
+          <li><img src="assets/img/clientes/leo.webp" alt="LEO Pharma" loading="lazy" width="83" height="63" decoding="async"></li>
+          <li><img src="assets/img/clientes/novo-nordisk.webp" alt="Novo Nordisk" loading="lazy" width="85" height="61" decoding="async"></li>
+          <li><img src="assets/img/clientes/avita.webp" alt="Avita" loading="lazy" width="144" height="36" decoding="async"></li>
+          <li><img src="assets/img/clientes/lg.webp" alt="LG" loading="lazy" width="106" height="49" decoding="async"></li>
+          <li><img src="assets/img/clientes/nurnberg-messe.webp" alt="NürnbergMesse" loading="lazy" width="127" height="41" decoding="async"></li>
+          <li><img src="assets/img/clientes/albert-sabin.webp" alt="Hospital Albert Sabin" loading="lazy" width="135" height="38" decoding="async"></li>
+          <li><img src="assets/img/clientes/oswaldo-cruz.webp" alt="Hospital Alemão Oswaldo Cruz" loading="lazy" width="95" height="55" decoding="async"></li>
+          <li><img src="assets/img/clientes/sao-camilo.webp" alt="Hospital São Camilo" loading="lazy" width="131" height="40" decoding="async"></li>
+          <li><img src="assets/img/clientes/saint-gobain.webp" alt="Saint-Gobain" loading="lazy" width="111" height="47" decoding="async"></li>
+          <li><img src="assets/img/clientes/elanco.webp" alt="Elanco" loading="lazy" width="102" height="51" decoding="async"></li>
+          <li><img src="assets/img/clientes/viapol.webp" alt="Viapol" loading="lazy" width="102" height="51" decoding="async"></li>
+          <li><img src="assets/img/clientes/makita.webp" alt="Makita" loading="lazy" width="152" height="34" decoding="async"></li>
+          <li><img src="assets/img/clientes/lorenzetti.webp" alt="Lorenzetti" loading="lazy" width="198" height="28" decoding="async"></li>
+          <li><img src="assets/img/clientes/gru-airport.webp" alt="GRU Airport" loading="lazy" width="200" height="21" decoding="async"></li>
+          <li><img src="assets/img/clientes/nautica.webp" alt="Nautica" loading="lazy" width="115" height="45" decoding="async"></li>
+          <li><img src="assets/img/clientes/accor.webp" alt="Accor Hotels" loading="lazy" width="163" height="32" decoding="async"></li>
+          <li><img src="assets/img/clientes/helbor.webp" alt="Helbor" loading="lazy" width="167" height="31" decoding="async"></li>
+          <li><img src="assets/img/clientes/sesi.webp" alt="SESI" loading="lazy" width="127" height="41" decoding="async"></li>
+          <li><img src="assets/img/clientes/you-bilingue.webp" alt="You Bilíngue" loading="lazy" width="89" height="58" decoding="async"></li>
+          <li><img src="assets/img/clientes/senac.webp" alt="Senac" loading="lazy" width="94" height="55" decoding="async"></li>
+          <li><img src="assets/img/clientes/cellep.webp" alt="Cellep" loading="lazy" width="113" height="46" decoding="async"></li>
+          <li><img src="assets/img/clientes/febracis.webp" alt="Febracis" loading="lazy" width="144" height="36" decoding="async"></li>
+          <li><img src="assets/img/clientes/cruzeiro-do-sul.webp" alt="Cruzeiro do Sul Educacional" loading="lazy" width="148" height="35" decoding="async"></li>
+          <li><img src="assets/img/clientes/ccr.webp" alt="CCR" loading="lazy" width="111" height="47" decoding="async"></li>
+          <li><img src="assets/img/clientes/ecovias.webp" alt="Ecovias" loading="lazy" width="107" height="49" decoding="async"></li>
+          <li><img src="assets/img/clientes/webmotors.webp" alt="Webmotors" loading="lazy" width="164" height="32" decoding="async"></li>
+          <li><img src="assets/img/clientes/via-quatro.webp" alt="ViaQuatro" loading="lazy" width="165" height="32" decoding="async"></li>
+          <li><img src="assets/img/clientes/ecopistas.webp" alt="Ecopistas" loading="lazy" width="127" height="41" decoding="async"></li>
+          <li><img src="assets/img/clientes/aeropostale.webp" alt="Aéropostale" loading="lazy" width="162" height="32" decoding="async"></li>
+          <li><img src="assets/img/clientes/zeiss.webp" alt="Zeiss" loading="lazy" width="72" height="72" decoding="async"></li>
+          <li><img src="assets/img/clientes/arezzo.webp" alt="Arezzo&Co" loading="lazy" width="118" height="44" decoding="async"></li>
+          <li><img src="assets/img/clientes/marco-boni.webp" alt="Marco Boni" loading="lazy" width="200" height="20" decoding="async"></li>
+          <li><img src="assets/img/clientes/aramis.webp" alt="Aramis" loading="lazy" width="193" height="28" decoding="async"></li>
         </ul>
       </div>
     </section>
@@ -261,8 +293,8 @@
     <div class="footer__wrap">
       <div class="footer__inner">
         <div class="footer__marca">
-          <img src="assets/img/simbolo-fly.webp" alt="" width="136" height="141" loading="lazy" srcset="assets/img/simbolo-fly-480.webp 480w, assets/img/simbolo-fly.webp 832w" sizes="(max-width: 960px) 35vw, (max-width: 1440px) 13vw, 136px" decoding="async">
-          <p class="footer__empresa">Fly Print Gráfica Editora Ltda<br>26.125.572/0001-90</p>
+          <img src="assets/img/simbolo-fly.svg" alt="" width="136" height="141" loading="lazy" decoding="async">
+          <p class="footer__empresa">Fly Print Grafica Editora EIRELLI<br>26.125.572/0001-90</p>
           <p class="footer__copy">© <span data-ano>2026</span>. Todos os direitos reservados.</p>
         </div>
         <nav class="footer__links" aria-label="Rodapé">
@@ -286,8 +318,8 @@
           <p>Materializando visões com segurança e excelência</p>
           <h2 class="footer__titulo">Siga a Fly</h2>
           <div class="redes">
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram da Fly Print"><img src="assets/icons/instagram.svg" alt="" width="34" height="34"></a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook da Fly Print"><img src="assets/icons/facebook.svg" alt="" width="34" height="34"></a>
+            <a href="https://www.instagram.com/flyprint_grafica/" target="_blank" rel="noopener" aria-label="Instagram da Fly Print"><img src="assets/icons/instagram.svg" alt="" width="34" height="34"></a>
+            <a href="https://www.facebook.com/flyprintimpressos/" target="_blank" rel="noopener" aria-label="Facebook da Fly Print"><img src="assets/icons/facebook.svg" alt="" width="34" height="34"></a>
           </div>
         </div>
       </div>

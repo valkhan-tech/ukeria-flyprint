@@ -58,6 +58,52 @@
     card.addEventListener('click', function () { ativarMvv(card); });
   });
 
+  /* ---------- Vídeos automáticos (hero e abas de serviço) ----------
+     Mudos e sem pré-carga: só baixam e tocam quando estão na tela, na aba
+     ativa, sem movimento reduzido nem economia de dados, e sem pausa do usuário. */
+  var reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var economiaDados = !!(navigator.connection && navigator.connection.saveData);
+  var videos = Array.prototype.slice.call(document.querySelectorAll('video.hero__video, .servico__video video'));
+  function podeTocar() { return !reduzirMovimento.matches && !economiaDados; }
+  function avaliarVideo(v) {
+    var aba = v.closest('.servico');
+    var visivel = v.naTela && (!aba || !aba.hidden);
+    if (visivel && v.dataset.poster && !v.getAttribute('poster')) v.setAttribute('poster', v.dataset.poster);
+    if (visivel && podeTocar() && !v.pausadoPeloUsuario) {
+      var tocando = v.play();
+      if (tocando && tocando.catch) tocando.catch(function () {});
+    } else if (!v.paused) {
+      v.pause();
+    }
+  }
+  function avaliarVideos() { videos.forEach(avaliarVideo); }
+  videos.forEach(function (v) {
+    var botao = v.parentElement.querySelector('.video-pausa');
+    v.addEventListener('playing', function () { v.classList.add('tocando'); });
+    if (botao) {
+      botao.hidden = !podeTocar();
+      botao.addEventListener('click', function () {
+        v.pausadoPeloUsuario = !v.pausadoPeloUsuario;
+        botao.setAttribute('aria-pressed', String(v.pausadoPeloUsuario));
+        avaliarVideo(v);
+      });
+    }
+  });
+  if ('IntersectionObserver' in window) {
+    var observadorVideos = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { e.target.naTela = e.isIntersecting; avaliarVideo(e.target); });
+    }, { rootMargin: '100px 0px' });
+    videos.forEach(function (v) { observadorVideos.observe(v); });
+  }
+  var aoMudarMovimento = function () {
+    videos.forEach(function (v) {
+      var botao = v.parentElement.querySelector('.video-pausa');
+      if (botao) botao.hidden = !podeTocar();
+    });
+    avaliarVideos();
+  };
+  if (reduzirMovimento.addEventListener) reduzirMovimento.addEventListener('change', aoMudarMovimento);
+
   /* ---------- Abas de serviços (#offset, #digital...) ---------- */
   var servicos = document.querySelectorAll('.servico');
   var linksSubmenu = document.querySelectorAll('.submenu a');
@@ -69,6 +115,7 @@
       a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false');
     });
     atualizarSetas(alvo.querySelector('.carrossel'));
+    avaliarVideos();
     if (rolar) document.getElementById('servicos').scrollIntoView({ behavior: 'smooth' });
     return true;
   }

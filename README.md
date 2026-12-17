@@ -25,10 +25,15 @@ assets/
   js/animacoes.js entrada do hero (voo do avião), revelação ao rolar, contador
   img/            imagens em WebP; nome-480/800/1200/1600.webp são as larguras do srcset
   img/og/         imagens de compartilhamento 1200x630 (WhatsApp, LinkedIn, Facebook)
+  img/servicos/   cards das abas de Serviços (fotos e animações) e pôsteres dos vídeos
+  img/clientes/   logos de clientes (brancos, para o fundo azul)
+  video/          vídeos do hero e das abas (H.264, sem áudio)
   icons/          ícones e grafismos em SVG (vetores extraídos do .fig)
   fonts/          fontes livres servidas pelo próprio site (WOFF2, subconjunto latino)
 tests/            testes automatizados (Chrome real): animações, imagens e SEO
 tools/variantes.py  gera as larguras do srcset (Python + Pillow)
+tools/midia.py      gera fotos, animações, vídeos, logos e marca a partir do material do cliente
+docs/identidade-visual.md   guia de identidade visual para qualquer mudança visual
 tools/dominio.py    aplica o domínio oficial na publicação (veja "SEO")
 robots.txt, llms.txt, favicon.ico, apple-touch-icon.png   arquivos da raiz do site
 ```
@@ -87,7 +92,8 @@ Para ativar as fontes oficiais, copie os `.woff2` para `assets/fonts/` e descome
 - **Dados estruturados (schema.org):** a Home descreve a empresa (`LocalBusiness`: endereço, telefones, e-mail, CNPJ, funcionamento 24h, fundação em 2017). As páginas internas têm trilha (`BreadcrumbList`), Serviços lista os 6 serviços e Contato marca as 8 perguntas do FAQ (`FAQPage`), o que ajuda respostas diretas no Google e em assistentes de IA.
 - **`llms.txt`:** resumo factual da empresa e das páginas para assistentes de IA (ChatGPT, Perplexity, Gemini). Atualize junto com os textos do site.
 - **Blog:** as páginas do blog ficam com `noindex` e fora do sitemap até a publicação. Ao publicar, troque para `index, follow` e rode `tools/dominio.py` de novo: o canonical e o sitemap passam a incluí-las.
-- **Imagens:** toda `<img>` tem `width`/`height` (sem saltos de layout), `alt`, e as fotos têm `srcset`/`sizes` medidos no layout real. Depois de trocar ou adicionar uma foto, rode `python tools/variantes.py` e copie o padrão de `srcset` de uma foto vizinha.
+- **Imagens:** toda `<img>` tem `width`/`height` (sem saltos de layout), `alt`, e as fotos têm `srcset`/`sizes` medidos no layout real. Depois de trocar ou adicionar uma foto, rode `python tools/variantes.py` e copie o padrão de `srcset` de uma foto vizinha. O material do cliente fica em `docs/referencia/` (fora do git) e é convertido por `python tools/midia.py` (requer ffmpeg; a etapa `marca` usa PyMuPDF).
+- **Vídeos e animações:** vídeos mudos, com `preload="none"`, que só tocam na tela e na aba ativa, com botão de pausa. Com `prefers-reduced-motion` ou economia de dados, nada toca e as animações dos cards viram imagem parada.
 - **Hospedagem:** configure cache longo (por exemplo um ano) para `assets/` e HTTPS com redirecionamento único para o domínio canônico.
 - Os testes `tests/seo.test.js` e `tests/dominio.test.js` conferem tudo isso a cada `npm test`.
 
@@ -96,6 +102,5 @@ Para ativar as fontes oficiais, copie os `.woff2` para `assets/fonts/` e descome
 - **WhatsApp e e-mail de orçamentos:** o documento de textos traz "[Inserir Aqui]". Usei os dados do Figma: `(11) 99003-6006` e `falecom@flyprint.com.br`.
 - **Avaliações do Google (Home):** os cards ainda são os placeholders do Figma. Faltam os depoimentos reais ou um widget de avaliações.
 - **Certificações e "Nossas Práticas" (Qualidade):** os textos dizem "[Inserir Aqui todos os certificados]". Os itens são placeholders.
-- **Vídeos (Serviços) e fotos dos produtos:** só a aba Offset tem fotos. As outras abas usam o placeholder de imagem do Figma.
-- **Redes sociais:** os links do Instagram e do Facebook apontam para os domínios genéricos. Falta informar os perfis.
-- **Hero da Home:** no Figma a área se chama "ÁREA DO VÍDEO". Por enquanto ela usa a foto. Se houver um vídeo, basta trocar o `<img class="hero__bg">` por um `<video autoplay muted loop playsinline>`.
+- **Logos da Patties e da Zeiss:** vieram com fundo cinza. Estão em uso até o cliente mandar as versões finais; depois, rodar `python tools/midia.py clientes`.
+- **Fontes oficiais (Mont e PP Neue Montreal):** licenças web solicitadas. Até lá, Montserrat e Inter Tight.

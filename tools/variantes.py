@@ -14,6 +14,8 @@ LARGURAS = (480, 800, 1200, 1600)
 for foto in sorted(PASTA.glob('*.webp')):
     if any(foto.stem.endswith(f'-{l}') for l in LARGURAS):
         continue
+    if foto.stem == 'mapa':  # gerado por tools/midia.py (só larguras >= 1200)
+        continue
     with Image.open(foto) as im:
         if im.width <= 600:
             continue
