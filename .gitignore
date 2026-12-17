@@ -6,3 +6,5 @@ node_modules/
 
 # Protótipos do brainstorming
 .superpowers/
+
+docs/referencia/*
